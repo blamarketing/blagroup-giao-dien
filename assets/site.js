@@ -52,6 +52,13 @@ document.querySelectorAll('form[method=post]').forEach((f) => f.addEventListener
   }
 }));
 
+// Menu trên điện thoại, và đóng menu xổ khi bấm ra ngoài hoặc nhấn Esc.
+const burger = document.querySelector('.burger');
+burger?.addEventListener('click', () => burger.setAttribute('aria-expanded', document.getElementById('menu').classList.toggle('open')));
+const closeDrops = (except) => document.querySelectorAll('.drop[open]').forEach((d) => { if (d !== except) d.open = false; });
+document.addEventListener('click', (e) => closeDrops(e.target.closest('.drop')));
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeDrops(); });
+
 document.addEventListener('click', (e) => {
   const a = e.target.closest('a');
   if (!a) return;

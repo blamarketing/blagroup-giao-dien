@@ -41,9 +41,9 @@ ${panel(`<p>${pill(t('Rückfrage', 'Cần bổ sung'), 'wait')} ${later}</p><p>$
   {
     file: 'portal-projekte.html', name: 'Danh sách dự án của tôi', ref: 'Trang 2', portal: true,
     body: (t) => `<div class="row end"><h1>${t('Meine Projekte', 'Dự án của tôi')}</h1>${btn(t('Projekt anlegen', 'Tạo đơn / dự án'), 'portal-projekt-neu.html')}</div>
-${panel(table([t('Projekt', 'Dự án'), t('Ort', 'Nơi làm'), t('Besetzt', 'Đã tuyển'), 'Status'], [
-      ['<a href="portal-projekt.html">PRJ-027 · Fachkräfte Technik 2027</a>', 'Frankfurt am Main', '2 / 10', pill(t('Freigegeben', 'Đã duyệt'), 'ok')],
-      ['PRJ-031 · Pflege 2027', 'Stuttgart', '0 / 6', pill(t('Wird geprüft', 'Chờ duyệt'), 'wait')],
+${panel(table([t('Projekt', 'Dự án'), t('Ort', 'Nơi làm'), t('Gesucht', 'Cần tuyển'), t('Besetzt', 'Đã tuyển'), t('Offen', 'Còn thiếu'), 'Status'], [
+      ['<a href="portal-projekt.html">PRJ-027 · Fachkräfte Technik 2027</a>', 'Frankfurt am Main', '10', '2', '8', pill(t('Freigegeben', 'Đã duyệt'), 'ok')],
+      ['PRJ-031 · Pflege 2027', 'Stuttgart', '6', '0', '6', pill(t('Wird geprüft', 'Chờ duyệt'), 'wait')],
     ]))}`,
   },
   {
@@ -55,16 +55,18 @@ ${[1, 2].map((n) => `<h3>${t('Position', 'Vị trí')} ${n}</h3><div class="two"
   {
     file: 'portal-projekt.html', name: 'Chi tiết dự án, hồ sơ và CV', ref: 'Trang 2', portal: true,
     body: (t) => `<div class="row end"><div><h1>Fachkräfte Technik 2027</h1><p>PRJ-027 · Frankfurt am Main · Start 01.08.2027</p></div>${btn(t('Anzeige einreichen', 'Gửi tin tuyển'), 'portal-anzeige.html')}</div>
-${kpi([['10', t('Stellen gesamt', 'Tổng chỉ tiêu')], ['18', t('Bewerbungen', 'Hồ sơ đăng ký')], ['3', t('Im Interview', 'Đang phỏng vấn')], ['2 / 10', t('Besetzt', 'Đã tuyển')]])}
+${kpi([['10', t('Stellen gesamt', 'Tổng chỉ tiêu')], ['18', t('Bewerbungen', 'Hồ sơ đăng ký')], ['3', t('Im Interview', 'Đang phỏng vấn')], ['2', t('Besetzt', 'Đã tuyển')], ['8', t('Noch offen', 'Còn thiếu')]])}
 <p class="note">${t('Letzte ERP-Synchronisation: 08.12.2026, 09:15', 'Đồng bộ ERP gần nhất: 08/12/2026, 09:15')} ${later}</p>
 ${panel(`<h2>${t('Positionen', 'Vị trí')}</h2>${table([t('Code', 'Mã'), t('Position', 'Vị trí'), t('Besetzt', 'Đã tuyển'), 'Status'], [
       ['POS-027-1', 'Mechatroniker', '2 / 6', pill(t('Offen', 'Đang mở'), 'ok')], ['POS-027-2', 'Elektroniker', '0 / 4', pill(t('Offen', 'Đang mở'), 'ok')]])}`)}
 ${panel(`<div class="row end"><h2>${t('Bewerbungen', 'Hồ sơ ứng tuyển')}</h2><div class="row"><select><option>${t('Alle Positionen', 'Tất cả vị trí')}</option></select><select><option>${t('Alle Status', 'Tất cả trạng thái')}</option></select></div></div>
-${table([t('Profil', 'Hồ sơ'), t('Position', 'Vị trí'), 'Deutsch', t('Erfahrung', 'Kinh nghiệm'), 'Status', t('Lebenslauf', 'CV')], [
+${table([t('Profil', 'Hồ sơ'), t('Position', 'Vị trí'), 'Deutsch', t('Erfahrung', 'Kinh nghiệm'), t('Fortschritt', 'Tiến độ'), t('Lebenslauf', 'CV')], [
       ['BLA-024', 'Mechatroniker', 'B1', t('2 Jahre', '2 năm'), t('Im Interview', 'Phỏng vấn'), `<a href="#">${t('CV öffnen', 'Mở CV')}</a> <span class="note">${t('bis 22.12.', 'đến 22/12')}</span>`],
       [t('Bewerbung erfasst', 'Đã ghi nhận hồ sơ'), 'Elektroniker', '–', '–', t('Eingegangen', 'Mới nộp'), '–'],
       ['BLA-047', 'Mechatroniker', 'B1', t('1 Jahr', '1 năm'), t('Unterlagen & Visum', 'Hồ sơ & visa'), btn(t('CV anfragen', 'Xin xem CV'), '#', 'line')],
-    ])}`)}
+      ['BLA-053', 'Elektroniker', 'B1', t('3 Jahre', '3 năm'), t('Vorauswahl', 'Sơ tuyển'), pill(t('Anfrage in Prüfung', 'Đang chờ BLA duyệt'), 'wait')],
+      ['BLA-031', 'Elektroniker', 'B2', t('2 Jahre', '2 năm'), t('Zusage', 'Xác nhận tuyển'), `${pill(t('Freigabe abgelaufen', 'Hết hạn / thu hồi'), 'no')} <a href="#">${t('Erneut anfragen', 'Xin lại')}</a>`],
+    ])}<p class="note">${t('Sie sehen nur Profile Ihrer Projekte, die BLA freigegeben hat.', 'Doanh nghiệp chỉ thấy hồ sơ thuộc dự án của mình và đã được BLA cấp quyền.')}</p>`)}
 ${panel(`<h2>${t('Ablauf', 'Các mốc tiến độ')}</h2><ol class="flow">${[['Registriert', 'Đã đăng ký'], ['Vorauswahl', 'Sơ tuyển'], ['Interview', 'Phỏng vấn'], ['Zusage', 'Xác nhận tuyển'], ['Visum', 'Hồ sơ / visa'], ['Start', 'Đã bắt đầu']].map(([de, vi]) => `<li class="done">${t(de, vi)}</li>`).join('')}</ol>`)}`,
   },
   {
@@ -121,7 +123,7 @@ ${panel(`<h2>Yêu cầu xem CV · BLA-047 · Musterfirma GmbH</h2><p class="note
   },
   {
     file: 'htqt-lich.html', name: 'Lịch hẹn và yêu cầu tuyển dụng', ref: 'Trang 2',
-    body: () => `<h1>Lịch hẹn</h1>${panel(table(['Giờ (Đức)', 'Khách', 'Nội dung', ''], [
+    body: () => `<h1>Lịch hẹn</h1>${panel(`<div class="row end"><div><h2>Google Calendar của phòng HTQT ${later}</h2><p class="note">Lịch đã xác nhận được thêm vào Gmail của phòng. Giờ đang bận trên lịch sẽ không cho khách chọn.</p></div>${btn('Kết nối tài khoản Google', '#', 'line')}</div>`)}${panel(table(['Giờ (Đức)', 'Khách', 'Nội dung', ''], [
       ['14.12.2026 10:00', 'Pflegeheim Beispiel<br>kontakt@beispiel.test', 'Cần 4 học viên điều dưỡng', `${btn('Xác nhận', '#')} ${btn('Từ chối', '#', 'line')}`],
       ['15.12.2026 14:00', 'Bau Beispiel GmbH', 'Học nghề xây dựng', `${btn('Xác nhận', '#')} ${btn('Từ chối', '#', 'line')}`],
     ]))}${panel(`<h2>Yêu cầu từ website</h2>${table(['Ngày', 'Công ty', 'Nhu cầu', 'Nguồn', ''], [['08.12', 'Hotel Beispiel', '2 đầu bếp', 'Google Ads', btn('Đã xử lý', '#', 'line')]])}`)}`,
